@@ -1,0 +1,118 @@
+:root {
+  --bg: #0b0d12;
+  --elev: #11141c;
+  --elev2: #161a24;
+  --border: #232a3a;
+  --text: #e6ebf5;
+  --dim: #9aa6bd;
+  --accent: #4f73ff;
+  --ok: #34d399;
+  --err: #f87171;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--elev);
+}
+.mark {
+  color: var(--accent);
+  font-size: 20px;
+}
+.muted {
+  color: var(--dim);
+}
+.panel {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--dim);
+  font-weight: 600;
+}
+.input,
+.textarea {
+  width: 100%;
+  background: var(--elev2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  padding: 6px 8px;
+  font: inherit;
+}
+.input {
+  max-width: 240px;
+}
+.textarea {
+  resize: vertical;
+  margin-bottom: 8px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--elev2);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.status {
+  margin-top: 8px;
+  font-size: 12px;
+  min-height: 16px;
+}
+.status.ok {
+  color: var(--ok);
+}
+.status.err {
+  color: var(--err);
+}
+.title {
+  font-weight: 600;
+  margin: 4px 0 2px;
+}
+.url {
+  font-size: 11px;
+  word-break: break-all;
+  margin-bottom: 4px;
+}

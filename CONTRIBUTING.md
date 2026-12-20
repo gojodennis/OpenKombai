@@ -1,48 +1,57 @@
 # Contributing to OpenKombai
 
-First off, thanks for taking the time to contribute! 🎉
+Thanks for taking the time to contribute. OpenKombai is a local-first desktop AI coding agent and design canvas — a free, open-source alternative to Kombai — built as an Electron + TypeScript + React app.
 
-The goal of OpenKombai is to democratize frontend generation by making it free and local. We value community input to support more frameworks (Vue, Svelte), improve prompt engineering, and optimize local model performance.
+## How can I contribute?
 
-## How Can I Contribute?
+### Reporting bugs
 
-### Reporting Bugs
+- Use a clear, descriptive title.
+- Describe the exact steps to reproduce, what you expected, and what happened.
+- Include your OS, Node version, and the diagnostics bundle from **Settings → About → Generate diagnostics bundle** (keys and tokens are redacted before export).
 
-This section guides you through submitting a bug report for OpenKombai. Following these guidelines helps maintainers and the community understand your report, reproduce the behavior, and find related reports.
+### Pull requests
 
-- **Use a clear and descriptive title** for the issue to identify the problem.
-- **Describe the exact steps to reproduce the problem** in as many details as possible.
-- **Provide specific examples** to demonstrate the steps.
+1. Fork the repo and create your branch from `main`.
+2. If you changed logic in `src/main` or `src/shared`, add or update tests in `tests/` and run `npm test`.
+3. Run `npm run typecheck` before opening the PR.
+4. Update `README.md` when you add or change features, settings or scripts.
+5. Keep PRs focused — one feature or fix per PR.
 
-### Pull Requests
+### Development setup
 
-1.  Fork the repo and create your branch from `main`.
-2.  If you've added code that should be tested, add tests.
-3.  If you've changed APIs, update the documentation.
-4.  Ensure the test suite passes.
-5.  Make sure your code lints.
+```bash
+npm install
+npm run build
+npm run dev       # launches Electron against build/
+npm test          # build:node + node:test suites
+npm run typecheck
+```
 
-### Development Setup
+See `README.md` for the architecture overview, MCP setup, browser extension install steps and environment variables.
 
-Refer to the `README.md` for instructions on setting up the backend and frontend locally.
+If `npm install` skips Electron's postinstall step (npm `allowScripts` restriction), run `node node_modules/electron/install.js` once to fetch the Electron binary.
 
-## Styleguides
+## Style guides
 
-### Git Commit Messages
+### Git commit messages
 
-- Use the present tense ("Add feature" not "Added feature")
-- Use the imperative mood ("Move cursor to..." not "Moves cursor to...")
-- Limit the first line to 72 characters or less
-- Reference issues and pull requests liberally after the first line
+- Present tense, imperative mood ("Add scheduler engine", not "Added scheduler engine").
+- Limit the first line to 72 characters or less.
+- Reference issues and PRs after the first line where relevant.
 
-### Python Style
-- Follow PEP 8.
-- Use `black` for formatting.
+### TypeScript
 
-### React/TypeScript Style
-- Use functional components and hooks.
-- Use `prettier` for formatting.
+- Strict TypeScript — no `any` where a real type fits; prefer interfaces in `src/shared/types.ts` for anything crossing IPC.
+- Main-process modules must not import `electron` unless they live in `index.ts` or `ipc.ts` — keeping `store`, `scheduler`, `providers`, `models`, `audit`, `indexer`, `git`, `figma` and `exporter` Electron-free is what makes them unit-testable with plain `node --test`.
+- IPC handlers return plain data; errors throw and are wrapped by the router into `{ ok: false, error }`.
+- Renderer components are functional components with hooks; all main-process access goes through `src/renderer/api.ts`.
+
+### Tests
+
+- Use `node:test` + `node:assert/strict` (the suite lives in `tests/*.test.js` and imports compiled output from `build/main/`).
+- Inject fake `fetch` implementations for provider tests; inject clocks for scheduler tests.
 
 ## License
 
-By contributing, you agree that your contributions will be licensed under its MIT License.
+By contributing, you agree that your contributions are licensed under the MIT License.

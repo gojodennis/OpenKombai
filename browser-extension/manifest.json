@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "OpenKombai Page Bridge",
+  "version": "2.0.0",
+  "description": "Send the current page's HTML, text and React component tree to the OpenKombai desktop app.",
+  "permissions": ["activeTab", "tabs", "scripting", "sidePanel", "storage"],
+  "host_permissions": ["<all_urls>", "http://127.0.0.1/*", "http://localhost/*"],
+  "action": {
+    "default_title": "OpenKombai — open side panel"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

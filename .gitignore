@@ -1,1 +1,10 @@
-.agent/rules
+node_modules/
+build/
+dist/
+out/
+*.log
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+.env
+.agent/

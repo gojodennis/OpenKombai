@@ -1,0 +1,38 @@
+{
+  "name": "openkombai",
+  "productName": "OpenKombai",
+  "version": "2.0.0",
+  "description": "OpenKombai is a local-first AI coding and design workspace — a free, private alternative to Kombai.",
+  "main": "build/main/index.js",
+  "author": "gojodennis",
+  "license": "MIT",
+  "homepage": "https://github.com/gojodennis/OpenKombai",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gojodennis/OpenKombai.git"
+  },
+  "scripts": {
+    "build:node": "tsc -p tsconfig.node.json",
+    "build:renderer": "vite build",
+    "build": "npm run build:node && npm run build:renderer",
+    "start": "npm run build && electron .",
+    "dev": "electron .",
+    "typecheck": "tsc -p tsconfig.node.json --noEmit && tsc -p tsconfig.renderer.json --noEmit",
+    "test": "npm run build:node && node --test \"tests/*.test.js\"",
+    "mcp": "node build/main/mcp/stdio.js"
+  },
+  "dependencies": {
+    "lucide-react": "^0.561.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.5",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.1",
+    "electron": "^45.8.2",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.4"
+  }
+}

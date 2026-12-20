@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenKombai</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <header class="head">
+      <span class="mark">◈</span>
+      <div>
+        <strong>OpenKombai</strong>
+        <div class="muted">Page Bridge</div>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="row">
+        <label for="inboxUrl" class="label">Inbox URL</label>
+        <input id="inboxUrl" class="input" type="text" value="http://127.0.0.1:18925/inspect" spellcheck="false" />
+      </div>
+      <div class="row">
+        <label class="label" for="snippetOn">Attach visible text + HTML</label>
+        <input id="snippetOn" type="checkbox" checked />
+      </div>
+      <div class="row">
+        <label class="label" for="promptAdd">Optional note for the desktop app</label>
+      </div>
+      <textarea id="promptAdd" class="textarea" rows="2" placeholder="e.g. Why is the pricing card misaligned?"></textarea>
+      <button id="sendBtn" class="btn primary">Send page to OpenKombai</button>
+      <div id="status" class="status muted">Ready.</div>
+    </section>
+
+    <section class="panel" id="preview" hidden>
+      <div class="label">Last sent</div>
+      <div id="previewTitle" class="title"></div>
+      <div id="previewUrl" class="muted url"></div>
+      <div id="previewStats" class="muted"></div>
+    </section>
+
+    <script src="panel.js"></script>
+  </body>
+</html>
