@@ -2,10 +2,10 @@
   "name": "openkombai",
   "productName": "OpenKombai",
   "version": "2.0.0",
-  "description": "OpenKombai — free, open-source, local-first Kombai alternative: AI coding agent, design-to-code canvas, screenshot & Figma to HTML, Ollama/BYOK models, MCP server & client, browser extension. #OpenSource #AI #Ollama #DesignToCode #MCP #LocalFirst",
+  "description": "OpenKombai — free, source-available, local-first Kombai alternative: AI coding agent, design-to-code canvas, screenshot & Figma to HTML, Ollama/BYOK models, MCP server & client, browser extension. #SourceAvailable #AI #Ollama #DesignToCode #MCP #LocalFirst",
   "keywords": [
     "kombai-alternative",
-    "open-source",
+    "source-available",
     "ai-coding-agent",
     "ai-agent",
     "local-first",
@@ -31,7 +31,7 @@
   ],
   "main": "build/main/index.js",
   "author": "gojodennis",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "homepage": "https://github.com/gojodennis/OpenKombai",
   "repository": {
     "type": "git",

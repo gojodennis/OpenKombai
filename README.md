@@ -2,7 +2,7 @@
 
 ![OpenKombai banner with a folded K between a web page and a code editor](docs/assets/openkombai.png)
 
-OpenKombai is a free, open-source desktop app that helps you write code and build web pages with AI. Open a project folder to ask questions about your code, or turn a sketch, screenshot, or Figma frame into an HTML page.
+OpenKombai is a free, source-available desktop app that helps you write code and build web pages with AI. Open a project folder to ask questions about your code, or turn a sketch, screenshot, or Figma frame into an HTML page.
 
 **[Want to contribute? Start with the contributor guide.](docs/contributors/README.md)**
 
@@ -59,4 +59,4 @@ Click **Generate screen** to see the result. Use **Audit** to check for common p
 
 OpenKombai saves chats, designs, and settings in `~/.openkombai` on your computer. Project notes live in the project’s own `.openkombai` folder. A remote model can receive your prompt, attachments, and code the AI reads. Keep API keys and private files out of shared chats and bug reports.
 
-OpenKombai is an independent project under the [MIT License](LICENSE). It is not affiliated with Kombai.
+OpenKombai is an independent project under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE). It is not affiliated with Kombai.

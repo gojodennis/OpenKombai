@@ -54,4 +54,4 @@ If `npm install` skips Electron's postinstall step (npm `allowScripts` restricti
 
 ## License
 
-By contributing, you agree that your contributions are licensed under the MIT License.
+By contributing, you agree to license your contributions under [MITNC-1.0](LICENSE).
