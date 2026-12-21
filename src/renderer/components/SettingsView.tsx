@@ -1,3 +1,5 @@
+import { Cpu, SlidersHorizontal, Folder, GitBranch, Cable, Info } from 'lucide-react';
+
 import { useCallback, useEffect, useState } from 'react';
 import type {
   AppInfo,
@@ -27,6 +29,8 @@ interface SettingsProps {
   projectName: string;
   onProjectSwitch: (path: string, prefs: AppPrefs) => void;
 }
+
+const tabIcons = { models: Cpu, general: SlidersHorizontal, project: Folder, git: GitBranch, mcp: Cable, about: Info };
 
 type Tab = 'models' | 'general' | 'project' | 'git' | 'mcp' | 'about';
 
@@ -697,7 +701,7 @@ function GitTab({ projectPath, onProjectSwitch }: Pick<SettingsProps, 'projectPa
           <h3>Repository status</h3>
           <button className="btn btn-sm" onClick={() => void reload()}>Refresh</button>
         </div>
-        {status && !status.isRepo && <div className="muted small">Not a git repository{status.error ? ` — ${status.error}` : ''}.</div>}
+        {status && !status.isRepo && <div className="muted small">Open a project folder with a Git repository to manage branches and pull requests{status.error ? ` — ${status.error}` : ''}.</div>}
         {status?.isRepo && (
           <>
             <div className="kv"><span>Branch</span><code>{status.branch || '(detached)'}</code></div>
@@ -875,7 +879,7 @@ function McpTab({ prefs, onPrefsChanged }: Pick<SettingsProps, 'prefs' | 'onPref
               <CopyButton text={info.command} />
             </div>
             <div className="tool-label">Exposed tools ({info.tools.length})</div>
-            <div className="scroll-list">
+            <div className="scroll-list mcp-tools">
               {info.tools.map((t) => (
                 <div key={t.name} className="list-row">
                   <code>{t.name}</code>
@@ -1067,13 +1071,16 @@ export function SettingsView(props: SettingsProps) {
         </div>
       </div>
       <div className="tabs">
-        {TABS.map((t) => (
-          <button key={t.id} className={`tab ${tab === t.id ? 'active' : ''}`} onClick={() => setTab(t.id)}>
-            {t.label}
-          </button>
-        ))}
+        {TABS.map((t) => {
+          const Icon = tabIcons[t.id];
+          return (
+            <button key={t.id} className={`tab ${tab === t.id ? 'active' : ''}`} onClick={() => setTab(t.id)}>
+              <Icon size={16} /> {t.label}
+            </button>
+          );
+        })}
       </div>
-      <div className="settings-body">
+      <div className="settings-body" key={tab}>
         {tab === 'models' && <ModelsTab {...props} />}
         {tab === 'general' && <GeneralTab {...props} />}
         {tab === 'project' && <ProjectTab projectPath={props.projectPath} projectName={props.projectName} />}

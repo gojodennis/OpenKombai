@@ -1,6 +1,6 @@
 # Contributing to OpenKombai
 
-Thanks for taking the time to contribute. OpenKombai is a local-first desktop AI coding agent and design canvas — a free, open-source alternative to Kombai — built as an Electron + TypeScript + React app.
+**[New to OpenKombai? Start with the contributor guide.](docs/contributors/README.md)** It covers first tasks, local setup, and where to find the code.
 
 ## How can I contribute?
 
@@ -28,7 +28,7 @@ npm test          # build:node + node:test suites
 npm run typecheck
 ```
 
-See `README.md` for the architecture overview, MCP setup, browser extension install steps and environment variables.
+See [Setup and integrations](docs/setup.md) for MCP, the browser extension, and environment variables.
 
 If `npm install` skips Electron's postinstall step (npm `allowScripts` restriction), run `node node_modules/electron/install.js` once to fetch the Electron binary.
 

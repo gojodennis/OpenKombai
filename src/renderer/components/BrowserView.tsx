@@ -1,3 +1,4 @@
+import { ArrowLeft, ArrowRight, RotateCw, Globe2, ScanSearch, Camera, ExternalLink } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { AuditResult, InboxEntry, InboxStatus, InspectionPayload } from '../../shared/types';
 import { api, formatWhen, type DraftAttachment } from '../api';
@@ -81,7 +82,7 @@ function AuditPanel({ audit }: { audit: AuditResult }) {
 
 export function BrowserView({ attachToChat, inboxTick }: Props) {
   const webviewRef = useRef<WebviewEl | null>(null);
-  const [urlInput, setUrlInput] = useState('https://example.com');
+  const [urlInput, setUrlInput] = useState('');
   const [currentUrl, setCurrentUrl] = useState('');
   const [inspection, setInspection] = useState<InspectionPayload | null>(null);
   const [audit, setAudit] = useState<AuditResult | null>(null);
@@ -98,8 +99,9 @@ export function BrowserView({ attachToChat, inboxTick }: Props) {
     if (!el) return;
     const onNavigate = (e: Event) => {
       const detail = e as Event & { url?: string };
-      setCurrentUrl(detail.url || el.getURL());
-      setUrlInput(detail.url || el.getURL());
+      const url = detail.url || el.getURL();
+      setCurrentUrl(url);
+      setUrlInput(url === 'about:blank' ? '' : url);
     };
     const onFail = (e: Event) => {
       const detail = e as Event & { errorCode?: number; errorDescription?: string; validatedURL?: string };
@@ -223,9 +225,9 @@ export function BrowserView({ attachToChat, inboxTick }: Props) {
       {error && <div className="banner banner-err">{error}</div>}
 
       <div className="browser-toolbar">
-        <button className="btn btn-ghost btn-sm" onClick={() => webview()?.goBack()} title="Back">←</button>
-        <button className="btn btn-ghost btn-sm" onClick={() => webview()?.goForward()} title="Forward">→</button>
-        <button className="btn btn-ghost btn-sm" onClick={() => webview()?.reload()} title="Reload">↻</button>
+        <button className="btn btn-ghost btn-sm" onClick={() => webview()?.goBack()} title="Back"><ArrowLeft size={16} /></button>
+        <button className="btn btn-ghost btn-sm" onClick={() => webview()?.goForward()} title="Forward"><ArrowRight size={16} /></button>
+        <button className="btn btn-ghost btn-sm" onClick={() => webview()?.reload()} title="Reload"><RotateCw size={16} /></button>
         <input
           className="input url-input"
           value={urlInput}
@@ -233,19 +235,27 @@ export function BrowserView({ attachToChat, inboxTick }: Props) {
           onKeyDown={(e) => {
             if (e.key === 'Enter') go();
           }}
-          placeholder="https://…"
+          aria-label="Page address"
+          placeholder="Enter a URL or localhost address"
           spellCheck={false}
         />
-        <button className="btn btn-primary btn-sm" onClick={go}>Go</button>
-        <button className="btn btn-sm" onClick={() => void inspect()} disabled={busy}>{busy ? 'Inspecting…' : 'Inspect DOM'}</button>
-        <button className="btn btn-sm" onClick={() => void captureScreenshot()} title="Capture the page and attach to chat">Screenshot → chat</button>
-        <button className="btn btn-ghost btn-sm" onClick={() => void api.browser.openExternal(normalizeUrl(urlInput))} title="Open in system browser">Open external</button>
+        <button className="btn btn-primary btn-sm" onClick={go} disabled={!urlInput.trim()}>Go</button>
+        <button className="btn btn-sm" onClick={() => void inspect()} disabled={busy}><ScanSearch size={15} />{busy ? 'Inspecting…' : 'Inspect DOM'}</button>
+        <button className="btn btn-sm" onClick={() => void captureScreenshot()} title="Capture the page and attach to chat"><Camera size={15} /> Screenshot to chat</button>
+        <button className="btn btn-ghost btn-sm" onClick={() => void api.browser.openExternal(normalizeUrl(urlInput))} disabled={!urlInput.trim()} title="Open in system browser"><ExternalLink size={15} /> Open external</button>
       </div>
 
       <div className="browser-layout">
         <div className="browser-stage">
+          {(!currentUrl || currentUrl === 'about:blank') && (
+            <div className="empty-stage">
+              <Globe2 />
+              <h3>Open a page</h3>
+              <p className="muted">Enter a URL above, then choose Go to preview the page and inspect its structure.</p>
+            </div>
+          )}
           <webview ref={webviewRef as never} src="about:blank" className="webview" partition="persist:openkombai-browser" />
-          <div className="muted small browser-status">{currentUrl || 'about:blank'}</div>
+          <div className="muted small browser-status">{currentUrl === 'about:blank' ? '' : currentUrl}</div>
         </div>
 
         <aside className="browser-side">

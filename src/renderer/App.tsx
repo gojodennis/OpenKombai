@@ -1,3 +1,5 @@
+import { MessageSquare, PanelsTopLeft, Globe2, CalendarClock, Settings2, Plus, FolderOpen, PanelLeft, Search, type LucideIcon } from 'lucide-react';
+import { Mark } from './Mark';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type {
   AppInfo,
@@ -37,12 +39,12 @@ function baseName(p: string): string {
   return parts[parts.length - 1] || p;
 }
 
-const NAV: { id: View; label: string; icon: string }[] = [
-  { id: 'chat', label: 'Chat', icon: '◈' },
-  { id: 'design', label: 'Design', icon: '▦' },
-  { id: 'browser', label: 'Browser', icon: '◎' },
-  { id: 'schedule', label: 'Schedule', icon: '◷' },
-  { id: 'settings', label: 'Settings', icon: '⚙' },
+const NAV: { id: View; label: string; icon: LucideIcon }[] = [
+  { id: 'chat', label: 'Chat', icon: MessageSquare },
+  { id: 'design', label: 'Design', icon: PanelsTopLeft },
+  { id: 'browser', label: 'Browser', icon: Globe2 },
+  { id: 'schedule', label: 'Schedule', icon: CalendarClock },
+  { id: 'settings', label: 'Settings', icon: Settings2 },
 ];
 
 export function App() {
@@ -383,7 +385,7 @@ export function App() {
     return (
       <div className="app-shell booting">
         <div className="boot-card">
-          <div className="boot-mark">◈</div>
+          <Mark size={56} />
           <h1>OpenKombai</h1>
           <p className="muted">Local-first AI coding agent and design canvas</p>
         </div>
@@ -396,12 +398,10 @@ export function App() {
       {/* title bar */}
       <header className="titlebar">
         <div className="titlebar-drag">
-          <span className="brand-mark">◈</span>
+          <Mark />
           <span className="brand-name">OpenKombai</span>
           {info?.version && <span className="muted small">v{info.version}</span>}
-          <span className="titlebar-project" title={projectPath}>
-            {projectName}
-          </span>
+
         </div>
         <div className="titlebar-controls">
           <button className="win-btn" onClick={() => void api.window.minimize()} title="Minimize">─</button>
@@ -417,7 +417,7 @@ export function App() {
           <aside className="sidebar">
             <div className="sidebar-section">
               <button className="btn btn-primary btn-block" onClick={() => void newChat()}>
-                ＋ New chat
+                <Plus size={17} /> New chat
               </button>
             </div>
 
@@ -426,25 +426,28 @@ export function App() {
                 <button
                   key={item.id}
                   className={`nav-item ${view === item.id ? 'active' : ''}`}
+                  aria-current={view === item.id ? "page" : undefined}
                   onClick={() => setView(item.id)}
                 >
-                  <span className="nav-icon">{item.icon}</span>
+                  <item.icon size={18} />
                   {item.label}
                 </button>
               ))}
             </nav>
 
             <div className="sidebar-section project-row">
+              <FolderOpen size={18} />
               <div className="project-current" title={projectPath}>
                 <span className="project-label">Project</span>
                 <span className="project-name">{projectName}</span>
               </div>
               <button className="btn btn-ghost btn-sm" onClick={() => void openProject()} title="Open project folder">
-                Open…
+                Open
               </button>
             </div>
 
-            <div className="sidebar-section">
+            <div className="sidebar-section search-box">
+              <Search size={15} />
               <input
                 className="input search-input"
                 placeholder="Search chats…"
@@ -456,7 +459,7 @@ export function App() {
             <div className="thread-list">
               {threads.length === 0 && (
                 <div className="muted small sidebar-empty">
-                  {search ? 'No matching chats.' : 'No chats yet. Start one above.'}
+                  {search ? 'No matching chats.' : 'Your chats will appear here.'}
                 </div>
               )}
               {threadGroups.map(([groupName, list]) => (
@@ -533,7 +536,7 @@ export function App() {
             onClick={() => setSidebarOpen((v) => !v)}
             title={sidebarOpen ? 'Hide sidebar' : 'Show sidebar'}
           >
-            {sidebarOpen ? '«' : '»'}
+            <PanelLeft size={17} />
           </button>
 
           {view === 'chat' && (

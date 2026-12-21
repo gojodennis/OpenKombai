@@ -210,7 +210,7 @@ if (!gotLock) {
       minHeight: 680,
       frame: false,
       show: false,
-      backgroundColor: '#0b0d12',
+      backgroundColor: '#f7f8fc',
       title: 'OpenKombai',
       webPreferences: {
         preload: path.join(__dirname, '..', 'preload', 'index.js'),

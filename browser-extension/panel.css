@@ -1,13 +1,13 @@
 :root {
-  --bg: #0b0d12;
-  --elev: #11141c;
-  --elev2: #161a24;
-  --border: #232a3a;
-  --text: #e6ebf5;
-  --dim: #9aa6bd;
-  --accent: #4f73ff;
-  --ok: #34d399;
-  --err: #f87171;
+  --bg: #f7f8fc;
+  --elev: #ffffff;
+  --elev2: #f8f9fd;
+  --border: #d5d9e6;
+  --text: #202338;
+  --dim: #586078;
+  --accent: #5946da;
+  --ok: #087452;
+  --err: #b32940;
 }
 
 * {
@@ -18,7 +18,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: 'Inter', -apple-system, 'Segoe UI', system-ui, sans-serif;
+  font-family: 'Segoe UI Variable Text', -apple-system, 'Segoe UI', system-ui, sans-serif;
   font-size: 13px;
   line-height: 1.45;
 }
@@ -27,7 +27,7 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 12px 14px;
+  padding: 18px;
   border-bottom: 1px solid var(--border);
   background: var(--elev);
 }
@@ -39,7 +39,7 @@ body {
   color: var(--dim);
 }
 .panel {
-  padding: 12px 14px;
+  padding: 18px;
   border-bottom: 1px solid var(--border);
 }
 .row {
@@ -47,12 +47,12 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 8px;
+  margin-bottom: 14px;
 }
 .label {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-size: 13px;
+  text-transform: none;
+  letter-spacing: normal;
   color: var(--dim);
   font-weight: 600;
 }
@@ -63,12 +63,10 @@ body {
   border: 1px solid var(--border);
   border-radius: 6px;
   color: var(--text);
-  padding: 6px 8px;
+  padding: 9px 10px;
   font: inherit;
 }
-.input {
-  max-width: 240px;
-}
+
 .textarea {
   resize: vertical;
   margin-bottom: 8px;
@@ -116,3 +114,9 @@ body {
   word-break: break-all;
   margin-bottom: 4px;
 }
+
+.panel { background: white; margin: 14px; border: 1px solid var(--border); border-radius: 12px; }
+.row:first-child { flex-direction: column; align-items: stretch; }
+input { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn.primary:hover { background: #4534ba; }

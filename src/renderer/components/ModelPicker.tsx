@@ -1,3 +1,4 @@
+import { RefreshCw } from 'lucide-react';
 import { useMemo } from 'react';
 import type { ModelCatalog } from '../../shared/types';
 import { modelKeyLabel } from '../api';
@@ -69,7 +70,7 @@ export function ModelPicker({ catalog, value, onChange, loading, onRefresh, comp
       </select>
       {onRefresh && (
         <button className="btn btn-ghost btn-sm" onClick={onRefresh} disabled={loading} title="Refresh model catalog">
-          {loading ? '…' : '↻'}
+          {loading ? '…' : <RefreshCw size={15} />}
         </button>
       )}
       {!compact && catalog && (

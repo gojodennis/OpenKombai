@@ -1,3 +1,4 @@
+import { CalendarClock } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import type { ModelCatalog, ScheduleJob } from '../../shared/types';
 import { api, formatWhen } from '../api';
@@ -118,7 +119,7 @@ export function ScheduleView({
       <div className="view-header">
         <div className="view-title">
           <h2>Scheduled tasks</h2>
-          <span className="muted small">Unattended agent runs on an interval — a capability the commercial app lacks</span>
+          <span className="muted small">Run recurring prompts while OpenKombai is open.</span>
         </div>
       </div>
       {error && <div className="banner banner-err">{error}</div>}
@@ -169,12 +170,18 @@ export function ScheduleView({
             </label>
           </div>
           <button className="btn btn-primary" onClick={() => void create()}>Create scheduled task</button>
-          <div className="muted small">Scheduler checks every 15 seconds while OpenKombai is open. Each run opens a new chat thread tagged to the task.</div>
+          <div className="muted small">OpenKombai checks for due tasks every 15 seconds. Each run starts a new chat.</div>
         </section>
 
         <section className="panel">
           <div className="panel-head"><h3>Tasks ({jobs.length})</h3></div>
-          {jobs.length === 0 && <div className="muted small">No scheduled tasks yet.</div>}
+          {jobs.length === 0 && (
+            <div className="empty-stage">
+              <CalendarClock />
+              <h3>No tasks scheduled</h3>
+              <p className="muted">Choose a prompt and an interval to schedule your first run.</p>
+            </div>
+          )}
           <div className="job-list">
             {jobs.map((job) => (
               <div key={job.id} className="job-card">

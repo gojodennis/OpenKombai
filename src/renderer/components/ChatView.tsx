@@ -1,3 +1,5 @@
+import { BookOpen, Bug, FlaskConical, ImagePlus, Paperclip, Mic, ArrowUp } from 'lucide-react';
+import { Mark } from '../Mark';
 import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react';
 import type { ChatMessage, ModelCatalog, Thread, ToolCallRecord } from '../../shared/types';
 import { api, assetUrl, formatWhen, modelKeyLabel, type DraftAttachment } from '../api';
@@ -215,13 +217,14 @@ export function ChatView(props: Props) {
   };
 
   const messages = thread?.messages || [];
+  const empty = !messages.length && !streaming;
   const ready = Boolean(modelKey);
 
   return (
-    <div className="chat-view">
+    <div className={empty ? "chat-view welcome" : "chat-view"}>
       <div className="view-header">
         <div className="view-title">
-          <h2>{thread ? thread.title : 'New Chat'}</h2>
+          <h2>{thread ? thread.title : 'New chat'}</h2>
           <span className="muted small">{projectName}</span>
         </div>
         <div className="view-actions">
@@ -254,33 +257,11 @@ export function ChatView(props: Props) {
       )}
 
       <div className="messages" ref={scrollRef}>
-        {!messages.length && !streaming && (
+        {empty && (
           <div className="empty-chat">
-            <h3>OpenKombai is ready in {projectName}</h3>
-            <p className="muted">
-              Describe a change, ask a question about the codebase, or attach a screenshot. The agent can read and write
-              project files, search the codebase and run shell commands. Everything runs through the model you pick above.
-            </p>
-            <div className="hint-grid">
-              <button
-                className="hint-card"
-                onClick={() => setInput('Explain the structure of this project and where the main entry points are.')}
-              >
-                Explain this codebase
-              </button>
-              <button
-                className="hint-card"
-                onClick={() => setInput('Find and fix any obvious bugs or type errors in the project.')}
-              >
-                Find and fix bugs
-              </button>
-              <button
-                className="hint-card"
-                onClick={() => setInput('Write tests for the most important module and run them.')}
-              >
-                Write &amp; run tests
-              </button>
-            </div>
+            <Mark size={54} />
+            <h3>What should we build?</h3>
+            <p className="muted">Ask about your code, describe a change, or paste a screenshot.</p>
           </div>
         )}
 
@@ -345,7 +326,7 @@ export function ChatView(props: Props) {
           className="composer-input"
           placeholder={
             ready
-              ? `Message OpenKombai — working in ${projectName}. Enter to send, Shift+Enter for a new line. Paste images directly.`
+              ? 'Ask OpenKombai…'
               : 'Select a model first…'
           }
           value={input}
@@ -379,10 +360,10 @@ export function ChatView(props: Props) {
               }}
             />
             <button className="btn btn-ghost btn-sm" onClick={() => imageInputRef.current?.click()} title="Attach images">
-              🖼 Image
+              <ImagePlus size={16} /> Image
             </button>
             <button className="btn btn-ghost btn-sm" onClick={() => void addTextFile()} title="Attach a text file">
-              📄 File
+              <Paperclip size={16} /> File
             </button>
             <button
               className={`btn btn-sm ${recording ? 'btn-danger' : 'btn-ghost'}`}
@@ -390,7 +371,7 @@ export function ChatView(props: Props) {
               disabled={!voiceSupported}
               title={voiceSupported ? 'Voice input (Web Speech API)' : 'Speech recognition unavailable'}
             >
-              {recording ? '● Stop voice' : '🎤 Voice'}
+              <Mic size={16} /> {recording ? 'Stop voice' : 'Voice'}
             </button>
             {voiceNote && <span className="muted small">{voiceNote}</span>}
           </div>
@@ -405,12 +386,34 @@ export function ChatView(props: Props) {
                 onClick={() => void submit()}
                 disabled={sending || (!input.trim() && !attachments.length) || !ready}
               >
-                {sending ? 'Sending…' : 'Send'}
+                {sending ? 'Sending…' : 'Send'} <ArrowUp size={16} />
               </button>
             )}
           </div>
         </div>
       </div>
+      {empty && (
+        <div className="hint-grid">
+          <button
+            className="hint-card"
+            onClick={() => setInput('Explain the structure of this project and where the main entry points are.')}
+          >
+            <BookOpen /> Explain this codebase
+          </button>
+          <button
+            className="hint-card"
+            onClick={() => setInput('Find and fix any obvious bugs or type errors in the project.')}
+          >
+            <Bug /> Find and fix bugs
+          </button>
+          <button
+            className="hint-card"
+            onClick={() => setInput('Write tests for the most important module and run them.')}
+          >
+            <FlaskConical /> Write &amp; run tests
+          </button>
+        </div>
+      )}
     </div>
   );
 }

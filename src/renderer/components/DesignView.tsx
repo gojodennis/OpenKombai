@@ -1,3 +1,4 @@
+import { PanelsTopLeft } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import type {
   AuditResult,
@@ -260,7 +261,7 @@ export function DesignView({ projectPath, projectName, catalog, catalogLoading, 
       <div className="view-header">
         <div className="view-title">
           <h2>Design</h2>
-          <span className="muted small">Canvas for {projectName} — prompts, screenshots and Figma frames to HTML</span>
+          <span className="muted small">Canvas for {projectName}</span>
         </div>
         <div className="view-actions">
           <ModelPicker
@@ -294,7 +295,7 @@ export function DesignView({ projectPath, projectName, catalog, catalogLoading, 
                 New
               </button>
             </div>
-            {canvas.screens.length === 0 && <div className="muted small">No screens yet. Describe one on the right.</div>}
+            {canvas.screens.length === 0 && <div className="muted small">Generated screens will appear here.</div>}
             <div className="screen-list">
               {canvas.screens.map((screen) => (
                 <button
@@ -534,11 +535,9 @@ export function DesignView({ projectPath, projectName, catalog, catalogLoading, 
             </>
           ) : (
             <div className="empty-stage">
-              <h3>Start a screen</h3>
-              <p className="muted">
-                Write a prompt, attach a screenshot, or import a Figma frame. Generated screens render here and are saved
-                per project in <code>~/.openkombai/data/design/</code>. Export them as standalone HTML.
-              </p>
+              <PanelsTopLeft />
+              <h3>Preview your design</h3>
+              <p className="muted">Describe a screen, add a screenshot, or import a Figma frame to generate editable HTML.</p>
             </div>
           )}
         </main>
